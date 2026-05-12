@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TERMINAL | V. SILVA</title>
+    <style>
+        body { background: #000; color: #0f0; font-family: 'Courier New', monospace; padding: 20px; text-transform: uppercase; }
+        .cursor { display: inline-block; width: 10px; height: 18px; background: #0f0; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 50% { opacity: 1; } 50.1%, 100% { opacity: 0; } }
+        .line { margin-bottom: 10px; border-bottom: 1px solid #030; padding-bottom: 5px; }
+        .file-item { color: #0a0; cursor: pointer; }
+        .file-item:hover { background: #030; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="line">CAETANO_OS [VERSION 4.0.1]</div>
+    <div class="line">ROOT_SYNC: <span id="sync-date">--</span></div>
+    <br>
+    <div>>_ LISTING REPOSITORY FILES:</div>
+    <div id="file-list" style="margin-top: 15px;"></div>
+    <br>
+    <div id="status">> SYSTEM IDLE<span class="cursor"></span></div>
+
+    <script>
+        async function boot() {
+            const r = await fetch('map.json?v=' + Date.now());
+            const data = await r.json();
+            document.getElementById('sync-date').innerText = data.last_sync;
+            
+            const list = document.getElementById('file-list');
+            data.file_list.forEach(file => {
+                const div = document.createElement('div');
+                div.className = 'file-item';
+                div.innerText = '[FILE] ' + file;
+                list.appendChild(div);
+            });
+        }
+        boot();
+    </script>
+</body>
+</html>
